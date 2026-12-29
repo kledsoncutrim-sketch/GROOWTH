@@ -2889,3 +2889,7 @@ main.bg-light .btn-secondary, section.bg-light .btn-secondary { color: var(--bla
   .process-step { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
   .step-link { font-size: 10.5px; }
 }
+
+/* Social items still without an address: same look, but not clickable */
+span.footer-contact-item { cursor: default; }
+span.footer-contact-item:hover { color: rgba(242, 237, 227, 0.88) !important; }
