@@ -50,3 +50,4 @@ desktop.ini
 /projects_data.json
 /reviews.json
 /test_*
+.wrangler/

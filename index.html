@@ -604,8 +604,8 @@
             </div>
           </div>
           <div class="contact-form-wrapper anim-card">
-            <!-- Netlify Form Setup -->
-            <form id="groowth-contact" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <!-- Opens WhatsApp with the answers (see script.js) -->
+            <form id="groowth-contact" name="contact" action="https://wa.me/17745782057" method="GET" data-whatsapp-form>
               <div class="hidden" style="display: none;">
                 <label>Don’t fill this out if you're human: <input name="bot-field" /></label>
               </div>
@@ -648,16 +648,6 @@
                 style="margin-top: 1rem; width: 100%;">
                 REQUEST PROJECT ANALYSIS
               </button>
-              <div id="formSuccess" class="form-message"
-                style="display: none; background: rgba(176, 141, 58, 0.1); border: 1px solid var(--gold-premium); color: var(--gold-light); padding: 1rem; margin-top: 1rem; border-radius: 4px;"
-                role="alert">
-                Your request has been received. The Groowth team will contact you shortly.
-              </div>
-              <div id="formError" class="form-message"
-                style="display: none; background: rgba(255, 0, 0, 0.1); border: 1px solid #ff4d4d; color: #ffcccc; padding: 1rem; margin-top: 1rem; border-radius: 4px;"
-                role="alert">
-                We could not send your request. Please try again or contact us directly.
-              </div>
             </form>
           </div>
         </div>
@@ -821,7 +811,7 @@
     defer></script>
 
   <!-- Scripts -->
-  <script src="script.js?v=6.1" defer></script>
+  <script src="script.js?v=6.2" defer></script>
   <!-- Floating Contact Widget -->
   <div class="floating-widget">
     <div class="floating-message" id="floatingMessage">

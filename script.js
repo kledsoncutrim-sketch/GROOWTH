@@ -155,64 +155,48 @@ function initScrollEffects() {
 }
 
 // ==========================================
-// FORM VALIDATION & HANDLING (Netlify)
+// CONTACT FORMS -> WHATSAPP
+// Opens WhatsApp with the answers already written; the visitor presses send.
 // ==========================================
 function initFormValidation() {
-  const form = document.getElementById('groowth-contact');
-  if (!form) return;
+  document.querySelectorAll('form[data-whatsapp-form]').forEach((form) => {
+    const status = document.createElement('div');
+    status.className = 'form-message';
+    status.setAttribute('role', 'status');
+    status.style.cssText = 'display:none;background:rgba(176,141,58,0.1);border:1px solid var(--gold-premium);color:inherit;padding:1rem;margin-top:1rem;border-radius:4px;';
+    form.appendChild(status);
 
-  const submitBtn = document.getElementById('submitBtn');
-  const formSuccess = document.getElementById('formSuccess');
-  const formError = document.getElementById('formError');
+    // Only runs once the browser has accepted the required fields
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (data.get('bot-field')) return;
 
-  form.addEventListener('submit', (e) => {
-    // Basic custom validation can be added here if needed
-    // Netlify handles the actual submission, so we just manage UI states
-    
-    // Check form validity
-    if (!form.checkValidity()) {
-      return; // Let native HTML5 validation happen
-    }
+      const labels = {
+        fullName: 'Name', name: 'Name', phone: 'Phone', email: 'Email',
+        projectType: 'Project type', serviceNeeded: 'Service', message: 'Project details'
+      };
+      const lines = ['*' + (data.get('subject') || 'Free Estimate Request: ' + data.get('service')) + '*'];
+      Object.keys(labels).forEach((key) => {
+        const value = (data.get(key) || '').trim();
+        if (value) lines.push(labels[key] + ': ' + value);
+      });
+      const url = CONTACT_WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
 
-    // Set loading state
-    const originalText = submitBtn.textContent;
-    submitBtn.textContent = 'Sending...';
-    submitBtn.disabled = true;
-    submitBtn.style.opacity = '0.7';
+      // The answers stay in the form, so nothing is lost if WhatsApp is closed
+      status.textContent = 'Almost done: press send in WhatsApp to deliver your request. ';
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'WhatsApp did not open? Tap here.';
+      link.style.cssText = 'color:inherit;text-decoration:underline;';
+      status.appendChild(link);
+      status.style.display = 'block';
 
-    // The form will submit to Netlify. We simulate the UI state reset here 
-    // just in case they are doing an AJAX submission later.
-    // By default, Netlify forms do a full page refresh unless submitted via fetch.
-    
-    // To implement AJAX submission for Netlify:
-    e.preventDefault();
-    
-    const formData = new FormData(form);
-    
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(formData).toString()
-    })
-    .then(() => {
-      formSuccess.style.display = 'block';
-      formError.style.display = 'none';
-      form.reset();
-    })
-    .catch((error) => {
-      console.error('Form submission error:', error);
-      formError.style.display = 'block';
-      formSuccess.style.display = 'none';
-    })
-    .finally(() => {
-      submitBtn.textContent = originalText;
-      submitBtn.disabled = false;
-      submitBtn.style.opacity = '1';
-      
-      // Hide success message after 5 seconds
-      setTimeout(() => {
-        formSuccess.style.display = 'none';
-      }, 5000);
+      const win = window.open(url, '_blank');
+      if (win) win.opener = null;
+      else window.location.href = url;
     });
   });
 }
