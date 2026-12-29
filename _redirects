@@ -1,0 +1,4 @@
+# Enforce primary domain and HTTPS
+http://rogersousaintelligence.com/* https://rogersousaintelligence.com/:splat 301!
+https://www.rogersousaintelligence.com/* https://rogersousaintelligence.com/:splat 301!
+http://www.rogersousaintelligence.com/* https://rogersousaintelligence.com/:splat 301!
