@@ -2893,3 +2893,7 @@ main.bg-light .btn-secondary, section.bg-light .btn-secondary { color: var(--bla
 /* Social items still without an address: same look, but not clickable */
 span.footer-contact-item { cursor: default; }
 span.footer-contact-item:hover { color: rgba(242, 237, 227, 0.88) !important; }
+
+/* Closed chat box must not block clicks on the page behind it */
+.floating-widget { pointer-events: none; }
+.floating-btn, .floating-message:not(.hidden) { pointer-events: auto; }

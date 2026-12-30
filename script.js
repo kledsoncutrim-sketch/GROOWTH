@@ -214,13 +214,27 @@ function initFloatingWidget() {
 
   if (!btn || !message) return;
 
-  // Open by default on desktop only; on phones/tablets it would cover the content
+  // Always starts closed. Mouse: opens on hover, closes on leaving. Touch: tap to open/close.
   const setOpen = (open) => {
     message.classList.toggle('hidden', !open);
     message.classList.toggle('mobile-open', open);
     btn.setAttribute('aria-expanded', open);
   };
-  setOpen(window.matchMedia('(min-width: 1181px)').matches);
+  setOpen(false);
+
+  let closeTimer;
+  let lastPointer = 'mouse';
+  btn.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; });
+  btn.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse') setOpen(true);
+  });
+  // Short delay so the mouse can travel from the photo to the box
+  widget.addEventListener('pointerover', () => clearTimeout(closeTimer));
+  widget.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => setOpen(false), 400);
+  });
 
   if (closeBtn) {
     closeBtn.addEventListener('click', (e) => {
@@ -230,7 +244,8 @@ function initFloatingWidget() {
   }
 
   const toggle = () => setOpen(message.classList.contains('hidden'));
-  btn.addEventListener('click', toggle);
+  // The mouse already opened it on hover, so a click must not close it
+  btn.addEventListener('click', () => (lastPointer === 'mouse' ? setOpen(true) : toggle()));
   btn.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
